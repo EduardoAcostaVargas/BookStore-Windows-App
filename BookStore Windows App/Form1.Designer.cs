@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.BookAuthor_txtBox = new System.Windows.Forms.TextBox();
             this.BookTitle_txtBox = new System.Windows.Forms.TextBox();
             this.Stock_txtBox = new System.Windows.Forms.TextBox();
@@ -43,33 +44,42 @@
             this.search_txtBox = new System.Windows.Forms.TextBox();
             this.search_btn = new System.Windows.Forms.Button();
             this.DataGridRep = new System.Windows.Forms.DataGridView();
+            this.booksStoreV1DataSet = new BookStore_Windows_App.BooksStoreV1DataSet();
+            this.booksBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.booksTableAdapter = new BookStore_Windows_App.BooksStoreV1DataSetTableAdapters.BooksTableAdapter();
+            this.bookIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bookTitleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.bookAuthorDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.stockDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.DataGridRep)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.booksStoreV1DataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.booksBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // BookAuthor_txtBox
             // 
-            this.BookAuthor_txtBox.Location = new System.Drawing.Point(143, 197);
+            this.BookAuthor_txtBox.Location = new System.Drawing.Point(109, 191);
             this.BookAuthor_txtBox.Name = "BookAuthor_txtBox";
             this.BookAuthor_txtBox.Size = new System.Drawing.Size(184, 22);
             this.BookAuthor_txtBox.TabIndex = 0;
             // 
             // BookTitle_txtBox
             // 
-            this.BookTitle_txtBox.Location = new System.Drawing.Point(143, 173);
+            this.BookTitle_txtBox.Location = new System.Drawing.Point(109, 167);
             this.BookTitle_txtBox.Name = "BookTitle_txtBox";
             this.BookTitle_txtBox.Size = new System.Drawing.Size(218, 22);
             this.BookTitle_txtBox.TabIndex = 1;
             // 
             // Stock_txtBox
             // 
-            this.Stock_txtBox.Location = new System.Drawing.Point(143, 225);
+            this.Stock_txtBox.Location = new System.Drawing.Point(109, 219);
             this.Stock_txtBox.Name = "Stock_txtBox";
             this.Stock_txtBox.Size = new System.Drawing.Size(100, 22);
             this.Stock_txtBox.TabIndex = 2;
             // 
             // BookID_txtBox
             // 
-            this.BookID_txtBox.Location = new System.Drawing.Point(143, 147);
+            this.BookID_txtBox.Location = new System.Drawing.Point(109, 141);
             this.BookID_txtBox.Name = "BookID_txtBox";
             this.BookID_txtBox.Size = new System.Drawing.Size(100, 22);
             this.BookID_txtBox.TabIndex = 3;
@@ -78,7 +88,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(41, 147);
+            this.label1.Location = new System.Drawing.Point(7, 141);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(69, 20);
             this.label1.TabIndex = 4;
@@ -88,7 +98,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(41, 175);
+            this.label2.Location = new System.Drawing.Point(7, 169);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(84, 20);
             this.label2.TabIndex = 5;
@@ -99,7 +109,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(41, 200);
+            this.label3.Location = new System.Drawing.Point(7, 194);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(101, 20);
             this.label3.TabIndex = 6;
@@ -109,7 +119,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(41, 231);
+            this.label4.Location = new System.Drawing.Point(7, 225);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(51, 20);
             this.label4.TabIndex = 7;
@@ -119,17 +129,18 @@
             // Insert_btn
             // 
             this.Insert_btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Insert_btn.Location = new System.Drawing.Point(43, 253);
+            this.Insert_btn.Location = new System.Drawing.Point(9, 247);
             this.Insert_btn.Name = "Insert_btn";
             this.Insert_btn.Size = new System.Drawing.Size(75, 23);
             this.Insert_btn.TabIndex = 8;
             this.Insert_btn.Text = "INSERT";
             this.Insert_btn.UseVisualStyleBackColor = true;
+            this.Insert_btn.Click += new System.EventHandler(this.Insert_btn_Click);
             // 
             // update_btn
             // 
             this.update_btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.update_btn.Location = new System.Drawing.Point(124, 253);
+            this.update_btn.Location = new System.Drawing.Point(90, 247);
             this.update_btn.Name = "update_btn";
             this.update_btn.Size = new System.Drawing.Size(75, 23);
             this.update_btn.TabIndex = 9;
@@ -139,7 +150,7 @@
             // delete_btn
             // 
             this.delete_btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.delete_btn.Location = new System.Drawing.Point(205, 253);
+            this.delete_btn.Location = new System.Drawing.Point(171, 247);
             this.delete_btn.Name = "delete_btn";
             this.delete_btn.Size = new System.Drawing.Size(75, 23);
             this.delete_btn.TabIndex = 10;
@@ -152,7 +163,7 @@
             this.cancel_btn.BackColor = System.Drawing.Color.White;
             this.cancel_btn.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cancel_btn.ForeColor = System.Drawing.Color.Black;
-            this.cancel_btn.Location = new System.Drawing.Point(286, 253);
+            this.cancel_btn.Location = new System.Drawing.Point(252, 247);
             this.cancel_btn.Name = "cancel_btn";
             this.cancel_btn.Size = new System.Drawing.Size(75, 23);
             this.cancel_btn.TabIndex = 11;
@@ -161,14 +172,14 @@
             // 
             // search_txtBox
             // 
-            this.search_txtBox.Location = new System.Drawing.Point(390, 59);
+            this.search_txtBox.Location = new System.Drawing.Point(465, 60);
             this.search_txtBox.Name = "search_txtBox";
             this.search_txtBox.Size = new System.Drawing.Size(317, 22);
             this.search_txtBox.TabIndex = 12;
             // 
             // search_btn
             // 
-            this.search_btn.Location = new System.Drawing.Point(713, 58);
+            this.search_btn.Location = new System.Drawing.Point(788, 59);
             this.search_btn.Name = "search_btn";
             this.search_btn.Size = new System.Drawing.Size(75, 23);
             this.search_btn.TabIndex = 13;
@@ -177,19 +188,73 @@
             // 
             // DataGridRep
             // 
+            this.DataGridRep.AutoGenerateColumns = false;
             this.DataGridRep.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DataGridRep.Location = new System.Drawing.Point(390, 97);
+            this.DataGridRep.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.bookIDDataGridViewTextBoxColumn,
+            this.bookTitleDataGridViewTextBoxColumn,
+            this.bookAuthorDataGridViewTextBoxColumn,
+            this.stockDataGridViewTextBoxColumn});
+            this.DataGridRep.DataSource = this.booksBindingSource;
+            this.DataGridRep.Location = new System.Drawing.Point(333, 101);
             this.DataGridRep.Name = "DataGridRep";
             this.DataGridRep.RowHeadersWidth = 51;
             this.DataGridRep.RowTemplate.Height = 24;
-            this.DataGridRep.Size = new System.Drawing.Size(398, 254);
+            this.DataGridRep.Size = new System.Drawing.Size(530, 254);
             this.DataGridRep.TabIndex = 14;
+            this.DataGridRep.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DataGridRep_CellContentClick);
+            // 
+            // booksStoreV1DataSet
+            // 
+            this.booksStoreV1DataSet.DataSetName = "BooksStoreV1DataSet";
+            this.booksStoreV1DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // booksBindingSource
+            // 
+            this.booksBindingSource.DataMember = "Books";
+            this.booksBindingSource.DataSource = this.booksStoreV1DataSet;
+            // 
+            // booksTableAdapter
+            // 
+            this.booksTableAdapter.ClearBeforeFill = true;
+            // 
+            // bookIDDataGridViewTextBoxColumn
+            // 
+            this.bookIDDataGridViewTextBoxColumn.DataPropertyName = "BookID";
+            this.bookIDDataGridViewTextBoxColumn.HeaderText = "BookID";
+            this.bookIDDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.bookIDDataGridViewTextBoxColumn.Name = "bookIDDataGridViewTextBoxColumn";
+            this.bookIDDataGridViewTextBoxColumn.Width = 125;
+            // 
+            // bookTitleDataGridViewTextBoxColumn
+            // 
+            this.bookTitleDataGridViewTextBoxColumn.DataPropertyName = "BookTitle";
+            this.bookTitleDataGridViewTextBoxColumn.HeaderText = "BookTitle";
+            this.bookTitleDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.bookTitleDataGridViewTextBoxColumn.Name = "bookTitleDataGridViewTextBoxColumn";
+            this.bookTitleDataGridViewTextBoxColumn.Width = 125;
+            // 
+            // bookAuthorDataGridViewTextBoxColumn
+            // 
+            this.bookAuthorDataGridViewTextBoxColumn.DataPropertyName = "BookAuthor";
+            this.bookAuthorDataGridViewTextBoxColumn.HeaderText = "BookAuthor";
+            this.bookAuthorDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.bookAuthorDataGridViewTextBoxColumn.Name = "bookAuthorDataGridViewTextBoxColumn";
+            this.bookAuthorDataGridViewTextBoxColumn.Width = 125;
+            // 
+            // stockDataGridViewTextBoxColumn
+            // 
+            this.stockDataGridViewTextBoxColumn.DataPropertyName = "Stock";
+            this.stockDataGridViewTextBoxColumn.HeaderText = "Stock";
+            this.stockDataGridViewTextBoxColumn.MinimumWidth = 6;
+            this.stockDataGridViewTextBoxColumn.Name = "stockDataGridViewTextBoxColumn";
+            this.stockDataGridViewTextBoxColumn.Width = 125;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(875, 450);
             this.Controls.Add(this.DataGridRep);
             this.Controls.Add(this.search_btn);
             this.Controls.Add(this.search_txtBox);
@@ -206,9 +271,11 @@
             this.Controls.Add(this.BookTitle_txtBox);
             this.Controls.Add(this.BookAuthor_txtBox);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "BookApp";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.DataGridRep)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.booksStoreV1DataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.booksBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -231,6 +298,13 @@
         private System.Windows.Forms.TextBox search_txtBox;
         private System.Windows.Forms.Button search_btn;
         private System.Windows.Forms.DataGridView DataGridRep;
+        private BooksStoreV1DataSet booksStoreV1DataSet;
+        private System.Windows.Forms.BindingSource booksBindingSource;
+        private BooksStoreV1DataSetTableAdapters.BooksTableAdapter booksTableAdapter;
+        private System.Windows.Forms.DataGridViewTextBoxColumn bookIDDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn bookTitleDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn bookAuthorDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn stockDataGridViewTextBoxColumn;
     }
 }
 
