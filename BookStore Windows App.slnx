@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="BookStore Windows App/BookStore Windows App.csproj" Id="69e48218-44da-4557-bda0-3b1b31857a86" />
+  <Project Path="Program Installer/Program Installer.vdproj" Type="Installer">
+    <Build />
+  </Project>
 </Solution>
